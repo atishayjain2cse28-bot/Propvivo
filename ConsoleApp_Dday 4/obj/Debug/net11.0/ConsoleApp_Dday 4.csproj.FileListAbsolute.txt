@@ -1,0 +1,17 @@
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\bin\Debug\net11.0\ConsoleApp_Dday 4.exe
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\bin\Debug\net11.0\ConsoleApp_Dday 4.deps.json
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\bin\Debug\net11.0\ConsoleApp_Dday 4.runtimeconfig.json
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\bin\Debug\net11.0\ConsoleApp_Dday 4.runtimeconfig.dev.json
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\bin\Debug\net11.0\ConsoleApp_Dday 4.dll
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\bin\Debug\net11.0\ConsoleApp_Dday 4.pdb
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.AssemblyInfoInputs.cache
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.AssemblyInfo.cs
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.csproj.CoreCompileInputs.cache
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.sourcelink.json
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.dll
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\refint\ConsoleApp_Dday 4.dll
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.pdb
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleApp_Dday 4.genruntimeconfig.cache
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ref\ConsoleApp_Dday 4.dll
+C:\Users\student\Desktop\Console_2.0\ConsoleApp_Dday 4\ConsoleApp_Dday 4\obj\Debug\net11.0\ConsoleA.96F63C08.Up2Date
