@@ -68,6 +68,6 @@ public class StudentService
 
         var csStudents = students.Where(s => s.Department == "CS");
 
-        return csStudents;
+        return csStudents.ToList();
     }
 }
