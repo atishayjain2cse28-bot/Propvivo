@@ -28,4 +28,15 @@ WHEN ASYNC METHODS executes the compilers transform it into state machine .
 
 INRO TO JASON
 
-NEUGET LIBRAY
+#NEUGET LIBRAY
+#ASYNC AND JASON IN MODERN APPLICATIONS
+How they work together -
+1. Applications sends an asynchronous HTTP reueqst
+2. server processes request and return a response
+3. Resopnse commonly contains JASON Data .
+4. Applications reads the response asynchronously
+5. jason data is deserialized into c# objects
+6. Application usses the resulting objects
+# What is client side and server side diffrence ?? -> in terms of internet 
+Q->"When we send the request to server then what is response of server ? html
+
