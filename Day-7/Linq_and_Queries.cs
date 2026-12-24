@@ -7,102 +7,101 @@ public class Program
 {
     static void Main()
     {
-        var studentService = new StudentService();
+        StudentService service = new StudentService();
 
-        // QUERY 1: FILTER
-        Console.WriteLine("\n--- QUERY 1: FILTER ---");
-        PrintStudents(studentService.FilterData());
+        // QUERY 1
+        Console.WriteLine("\n--- QUERY 1: FILTER DATA ---");
+        foreach (var s in service.FilterData())
+            Console.WriteLine(s.Name);
 
-        // QUERY 2: MULTIPLE CONDITIONS
-        Console.WriteLine("\n--- QUERY 2: MULTIPLE CONDITIONS ---");
-        PrintStudents(studentService.FilterByDepartmentAndGpa());
+        // QUERY 2
+        Console.WriteLine("\n--- QUERY 2: FILTER BY DEPARTMENT AND GPA ---");
+        foreach (var s in service.FilterByDepartmentAndGpa())
+            Console.WriteLine($"{s.Name} - {s.GPA}");
 
-        // QUERY 3: SELECT NAMES
-        Console.WriteLine("\n--- QUERY 3: SELECT NAMES ---");
-        foreach (var name in studentService.GetStudentNames())
+        // QUERY 3
+        Console.WriteLine("\n--- QUERY 3: GET STUDENT NAMES ---");
+        foreach (var name in service.GetStudentNames())
             Console.WriteLine(name);
 
-        // QUERY 4: SELECT WITH PROJECTION
-        Console.WriteLine("\n--- QUERY 4: SELECT WITH PROJECTION ---");
-        foreach (var student in studentService.GetStudentSummaries())
-            Console.WriteLine(
-                $"Name: {student.FullName}, Honors: {student.IsHonors}");
+        // QUERY 4
+        Console.WriteLine("\n--- QUERY 4: STUDENT SUMMARIES ---");
+        foreach (var s in service.GetStudentSummaries())
+            Console.WriteLine($"{s.FullName} - Honors: {s.IsHonors}");
 
-        // QUERY 5: ORDER BY
-        Console.WriteLine("\n--- QUERY 5: ORDER BY ---");
-        PrintStudents(studentService.SortByDepartment());
+        // QUERY 5
+        Console.WriteLine("\n--- QUERY 5: SORT BY DEPARTMENT ---");
+        foreach (var s in service.SortByDepartment())
+            Console.WriteLine($"{s.Name} - {s.Department} - {s.GPA}");
 
-        // QUERY 6: PAGINATION
-        Console.WriteLine("\n--- QUERY 6: PAGINATION ---");
-        PrintStudents(studentService.Pagination());
+        // QUERY 6
+        Console.WriteLine("\n--- QUERY 6: TOP STUDENTS ---");
+        foreach (var s in service.FindTopStudents())
+            Console.WriteLine($"{s.Name} - {s.GPA}");
 
-        // QUERY 7: FIRST OR DEFAULT
-        Console.WriteLine("\n--- QUERY 7: FIRST OR DEFAULT ---");
-        var civilStudent = studentService.SafeSingleTimeRetrieval();
+        // QUERY 7
+        Console.WriteLine("\n--- QUERY 7: PAGINATION ---");
+        foreach (var s in service.Pagination())
+            Console.WriteLine($"{s.Name} - {s.GPA}");
 
-        if (civilStudent != null)
-            Console.WriteLine(civilStudent);
-        else
-            Console.WriteLine("No student found in CIVIL department.");
+        // QUERY 8
+        Console.WriteLine("\n--- QUERY 8: FIRST OR DEFAULT ---");
+        var student = service.SafeSingleItemRetrieval();
+        Console.WriteLine(student?.Name ?? "No student found");
 
-        // QUERY 8: ANY AND ALL
-        Console.WriteLine("\n--- QUERY 8: ANY AND ALL ---");
-        var result = studentService.CheckingConditions();
+        // QUERY 9
+        Console.WriteLine("\n--- QUERY 9: SINGLE OR DEFAULT ---");
+        var studentById = service.FindStudentById(2);
+        Console.WriteLine(studentById?.Name ?? "No student found");
 
-        Console.WriteLine($"Any student with GPA below 7: {result.hasLowGpa}");
-        Console.WriteLine($"Are all students adults: {result.isAllAreAdults}");
+        // QUERY 10
+        Console.WriteLine("\n--- QUERY 10: CHECKING CONDITIONS ---");
+        var conditions = service.CheckingConditions();
+        Console.WriteLine($"Has Low GPA: {conditions.hasLowGpa}");
+        Console.WriteLine($"All Are Adults: {conditions.isAllAreAdults}");
 
-        // QUERY 9: JOIN
-        Console.WriteLine("\n--- QUERY 9: JOIN ---");
-        foreach (var detail in studentService.GetStudentCourseDetails())
-            Console.WriteLine(detail);
-
-        // QUERY 11: BASIC AGGREGATIONS
+        // QUERY 11
         Console.WriteLine("\n--- QUERY 11: BASIC AGGREGATIONS ---");
-        var aggregation = studentService.BasicAggregations();
-
-        Console.WriteLine($"Total CS Students: {aggregation.totalCsStudents}");
-        Console.WriteLine($"Average GPA: {aggregation.averageGpa:F2}");
+        var aggregation = service.BasicAggregations();
+        Console.WriteLine($"CS Count: {aggregation.totalCsStudents}");
+        Console.WriteLine($"Average GPA: {aggregation.averageGpa}");
         Console.WriteLine($"Highest GPA: {aggregation.highestGpa}");
         Console.WriteLine($"Lowest GPA: {aggregation.lowestGpa}");
 
-        // QUERY 12: REMOVE DUPLICATES
+        // QUERY 12
         Console.WriteLine("\n--- QUERY 12: REMOVE DUPLICATES ---");
-        var departments = studentService.RemoveDuplicates();
-
-        foreach (var department in departments)
+        foreach (var department in service.RemoveDuplicates())
             Console.WriteLine(department);
 
-        // QUERY 13: GROUPING DATA
-        Console.WriteLine("\n--- QUERY 13: GROUPING DATA ---");
+        // QUERY 13
+        Console.WriteLine("\n--- QUERY 13: INNER JOIN ---");
+        foreach (var item in service.InnerJoin())
+            Console.WriteLine($"{item.StudentName} - {item.CourseName}");
 
-        var groupedData = studentService.GroupingData();
-
-        foreach (var group in groupedData)
+        // QUERY 14
+        Console.WriteLine("\n--- QUERY 14: GROUPING DATA ---");
+        foreach (var group in service.GroupingData())
         {
             Console.WriteLine(
-                $"Department: {group.Department}, " +
-                $"Student Count: {group.StudentCount}, " +
-                $"Average GPA: {group.AverageGPA}");
+                $"{group.Department} - Count: {group.StudentCount}, Average GPA: {group.AverageGpa}");
         }
-    }
 
-    // DISPLAY STUDENT RECORDS
-    static void PrintStudents(IEnumerable<StudentService.Student> students)
-    {
-        foreach (var student in students)
-        {
-            Console.WriteLine(
-                $"ID: {student.Id}, Name: {student.Name}, " +
-                $"Department: {student.Department}, " +
-                $"Age: {student.Age}, GPA: {student.GPA}");
-        }
+        // QUERY 15
+        Console.WriteLine("\n--- QUERY 15: SELECT MANY ---");
+        foreach (var skill in service.FlatteningNestedCollections())
+            Console.WriteLine(skill);
     }
 }
 
+
+// ==================================================
+// STUDENT SERVICE
+// ==================================================
+
 public class StudentService
 {
-    // STUDENT RECORD
+    // DTO RECORDS
+
     public record Student(
         int Id,
         string Name,
@@ -111,41 +110,62 @@ public class StudentService
         double GPA
     );
 
-    // COURSE ENROLLMENT RECORD
     public record CourseEnrollment(
         int StudentId,
         string CourseName
     );
 
-    // STUDENT SUMMARY RECORD
+    public record StudentCourse(
+        string StudentName,
+        string CourseName
+    );
+
     public record StudentSummary(
         string FullName,
         bool IsHonors
     );
 
-    // QUERY 13: GROUPING DATA RECORD
-    public record StudentGroupingData(
+    public record DepartmentSummary(
         string Department,
         int StudentCount,
-        decimal AverageGPA
+        double AverageGpa
     );
 
+
+    // COLLECTIONS
+
+    private readonly List<Student> students;
+    private readonly List<CourseEnrollment> enrollments;
+
+
+    // CONSTRUCTOR
+
+    public StudentService()
+    {
+        students = GetStudents();
+        enrollments = GetCourseEnrollments();
+    }
+
+
     // STUDENT DATA
+
     public List<Student> GetStudents()
     {
         return new List<Student>
         {
-            new(1, "Aarav", "CS", 20, 8.9),
-            new(2, "Priya", "CS", 21, 9.4),
-            new(3, "Rohan", "ECE", 22, 7.2),
+            new(1, "Aarav",  "CS",   20, 8.9),
+            new(2, "Priya",  "CS",   21, 9.4),
+            new(3, "Rohan",  "ECE",  22, 7.2),
             new(4, "Ananya", "MECH", 20, 8.1),
-            new(5, "Vikram", "CS", 23, 6.5),
-            new(6, "Neha", "ECE", 21, 8.9),
-            new(7, "Kabir", "MECH", 22, 7.8)
+            new(5, "Vikram", "CS",   23, 6.5),
+            new(6, "Neha",   "ECE",  21, 8.9),
+            new(7, "Kabir",  "MECH", 22, 7.8)
         };
     }
 
-    // COURSE DATA
+
+    // COURSE ENROLLMENT DATA
+
     public List<CourseEnrollment> GetCourseEnrollments()
     {
         return new List<CourseEnrollment>
@@ -158,64 +178,97 @@ public class StudentService
         };
     }
 
-    // QUERY 1: FILTER
+
+    // ==================================================
+    // QUERY 1 - FILTER DATA (Where)
+    // Goal: Find all Computer Science students.
+    // ==================================================
+
     public List<Student> FilterData()
     {
-        var students = GetStudents();
-
         return students
             .Where(s => s.Department == "CS")
             .ToList();
     }
 
-    // QUERY 2: MULTIPLE CONDITIONS
+
+    // ==================================================
+    // QUERY 2 - FILTER BY DEPARTMENT AND GPA
+    // Goal: Find CS students whose GPA is above 8.5.
+    // ==================================================
+
     public List<Student> FilterByDepartmentAndGpa()
     {
-        var students = GetStudents();
-
         return students
             .Where(s => s.Department == "CS" && s.GPA > 8.5)
             .ToList();
     }
 
-    // QUERY 3: SELECT NAMES
+
+    // ==================================================
+    // QUERY 3 - GET STUDENT NAMES (Select)
+    // Goal: Retrieve only student names.
+    // ==================================================
+
     public List<string> GetStudentNames()
     {
-        var students = GetStudents();
-
         return students
             .Select(s => s.Name)
             .ToList();
     }
 
-    // QUERY 4: SELECT WITH PROJECTION
+
+    // ==================================================
+    // QUERY 4 - STUDENT SUMMARIES (Select)
+    // Goal: Create a summary containing name and honors status.
+    // ==================================================
+
     public List<StudentSummary> GetStudentSummaries()
     {
-        var students = GetStudents();
-
         return students
             .Select(s => new StudentSummary(
                 s.Name.ToUpper(),
-                s.GPA >= 8.5))
+                s.GPA >= 8.5
+            ))
             .ToList();
     }
 
-    // QUERY 5: ORDER BY
+
+    // ==================================================
+    // QUERY 5 - SORT BY DEPARTMENT
+    // Goal: Sort by department and GPA descending.
+    // ==================================================
+
     public List<Student> SortByDepartment()
     {
-        var students = GetStudents();
-
         return students
             .OrderBy(s => s.Department)
             .ThenByDescending(s => s.GPA)
             .ToList();
     }
 
-    // QUERY 6: PAGINATION
+
+    // ==================================================
+    // QUERY 6 - FIND TOP STUDENTS
+    // Goal: Find the top 3 students based on GPA.
+    // ==================================================
+
+    public List<Student> FindTopStudents()
+    {
+        return students
+            .OrderByDescending(s => s.GPA)
+            .Take(3)
+            .ToList();
+    }
+
+
+    // ==================================================
+    // QUERY 7 - PAGINATION (Skip and Take)
+    // Goal: Skip the first student and take the next 2.
+    // ==================================================
+
     public List<Student> Pagination()
     {
-        var students = GetStudents();
-
         return students
             .OrderByDescending(s => s.GPA)
             .Skip(1)
@@ -223,86 +276,158 @@ public class StudentService
             .ToList();
     }
 
-    // QUERY 7: FIRST OR DEFAULT
-    public Student? SafeSingleTimeRetrieval()
-    {
-        var students = GetStudents();
 
-        return students.FirstOrDefault(
-            s => s.Department == "CIVIL");
+    // ==================================================
+    // QUERY 8 - SAFE SINGLE ITEM LOOKUP (FirstOrDefault)
+    // Goal: Find the first CIVIL student or return null.
+    // ==================================================
+
+    public Student? SafeSingleItemRetrieval()
+    {
+        return students
+            .FirstOrDefault(s => s.Department == "CIVIL");
     }
 
-    // QUERY 8: ANY AND ALL
-    public (bool hasLowGpa, bool isAllAreAdults) CheckingConditions()
+
+    // ==================================================
+    // QUERY 9 - SINGLE OR DEFAULT
+    // Goal: Find a student using a unique ID.
+    // ==================================================
+
+    public Student? FindStudentById(int id)
     {
-        var students = GetStudents();
+        return students
+            .SingleOrDefault(s => s.Id == id);
+    }
 
-        bool hasLowGpa = students.Any(s => s.GPA < 7.0);
 
-        bool isAllAreAdults = students.All(s => s.Age >= 18);
+    // ==================================================
+    // QUERY 10 - CHECKING CONDITIONS (Any and All)
+    // Goal: Check low GPA and adult conditions.
+    // ==================================================
+
+    public (bool hasLowGpa, bool isAllAreAdults)
+        CheckingConditions()
+    {
+        bool hasLowGpa = students
+            .Any(s => s.GPA < 7.0);
+
+        bool isAllAreAdults = students
+            .All(s => s.Age >= 18);
 
         return (hasLowGpa, isAllAreAdults);
     }
 
-    // QUERY 9: JOIN
-    public List<string> GetStudentCourseDetails()
+
+    // ==================================================
+    // QUERY 11 - BASIC AGGREGATIONS
+    // Goal: Count, Average, Max and Min GPA.
+    // ==================================================
+
+    public (
+        int totalCsStudents,
+        double averageGpa,
+        double highestGpa,
+        double lowestGpa
+    ) BasicAggregations()
     {
-        var students = GetStudents();
-        var enrollments = GetCourseEnrollments();
+        int csCount = students
+            .Count(s => s.Department == "CS");
 
-        return students
-            .Join(
-                enrollments,
-                student => student.Id,
-                enrollment => enrollment.StudentId,
-                (student, enrollment) =>
-                    $"{student.Name} - {enrollment.CourseName}")
-            .ToList();
-    }
+        double avgGpa = students
+            .Average(s => s.GPA);
 
-    // QUERY 11: BASIC AGGREGATIONS
-    public (int totalCsStudents, double averageGpa,
-            double highestGpa, double lowestGpa)
-        BasicAggregations()
-    {
-        var students = GetStudents();
+        double highestGpa = students
+            .Max(s => s.GPA);
 
-        int csCount = students.Count(s => s.Department == "CS");
-
-        double avgGpa = students.Average(s => s.GPA);
-
-        double highestGpa = students.Max(s => s.GPA);
-
-        double lowestGpa = students.Min(s => s.GPA);
+        double lowestGpa = students
+            .Min(s => s.GPA);
 
         return (csCount, avgGpa, highestGpa, lowestGpa);
     }
 
-    // QUERY 12: REMOVE DUPLICATES
+
+    // ==================================================
+    // QUERY 12 - REMOVE DUPLICATES (Distinct)
+    // Goal: Find all unique departments.
+    // ==================================================
+
     public List<string> RemoveDuplicates()
     {
-        var students = GetStudents();
-
         return students
             .Select(s => s.Department)
             .Distinct()
             .ToList();
     }
 
-    // QUERY 13: GROUPING DATA
-    // Group students by department and calculate average GPA.
-    public List<StudentGroupingData> GroupingData()
-    {
-        var students = GetStudents();
 
+    // ==================================================
+    // QUERY 13 - INNER JOIN
+    // Goal: Match students with course enrollments.
+    // ==================================================
+
+    public List<StudentCourse> InnerJoin()
+    {
+        return students.Join(
+            enrollments,
+
+            student => student.Id,
+
+            enrollment => enrollment.StudentId,
+
+            (student, enrollment) =>
+                new StudentCourse(
+                    student.Name,
+                    enrollment.CourseName
+                )
+        ).ToList();
+    }
+
+
+    // ==================================================
+    // QUERY 14 - GROUPING DATA (GroupBy)
+    // Goal: Group students by department and calculate
+    // student count and average GPA.
+    // ==================================================
+
+    public List<DepartmentSummary> GroupingData()
+    {
         return students
             .GroupBy(s => s.Department)
-            .Select(group => new StudentGroupingData(
-                group.Key,
-                group.Count(),
-                Convert.ToDecimal(
-                    Math.Round(group.Average(s => s.GPA), 2))
+            .Select(g => new DepartmentSummary(
+                g.Key,
+                g.Count(),
+                Math.Round(g.Average(s => s.GPA), 2)
             ))
+            .ToList();
+    }
+
+
+    // ==================================================
+    // QUERY 15 - FLATTENING NESTED COLLECTIONS
+    // (SelectMany)
+    // Goal: Combine all skills into one unique list.
+    // ==================================================
+
+    public List<string> FlatteningNestedCollections()
+    {
+        var studentSkills =
+            new List<(string Name, List<string> Skills)>
+            {
+                ("Aarav", new List<string>
+                {
+                    "C#", "SQL"
+                }),
+
+                ("Priya", new List<string>
+                {
+                    "Python", "C#", "Docker"
+                })
+            };
+
+        return studentSkills
+            .SelectMany(s => s.Skills)
+            .Distinct()
             .ToList();
     }
 }

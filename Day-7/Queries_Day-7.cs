@@ -127,7 +127,44 @@ public class StudentService
         // return students.DistinctBy(s => s.Department);       
     }
 
-    
+    // global declaration
+public record StudentCourse(string StudentName, string CourseName);
+
+// Method query 13
+public List<StudentCourse> InnerJoin()
+    {
+        // return students.Join(
+        //         enrollments,
+        //         student => student.Id,
+        //         enrollment => enrollment.StudentId,
+        //         (student, enrollment) => new
+        //         {
+        //             student.Name,
+        //             enrollment.CourseName
+        //         }).ToList();
+
+        return [.. students.Join(
+                enrollments,
+                student => student.Id,
+                enrollment => enrollment.StudentId,
+                (student, enrollment) => new StudentCourse(student.Name, enrollment.CourseName))];
+    }
+
+    /// <summary>
+    /// Query 15 - Flattening Nested Collections (SelectMany)
+    /// </summary>
+    /// <returns>List of unique string</returns>
+    public List<string> FlattingNestedCollections()
+    {
+        var studentSkills = new List<(string Name, List<string> Skills)>
+        {
+            ("Aarav", new() { "C#", "SQL" }),
+            ("Priya", new() { "Python", "C#", "Docker" })
+        };
+
+        // Flattens List<List<string>> into IEnumerable<string> -> ["C#", "SQL", "Python", "Docker"]
+        return [.. studentSkills.SelectMany(s => s.Skills).Distinct()];
+    }
    }
 
   
